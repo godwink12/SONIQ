@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="css/style.css">
+    <title>SONIQ</title>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav_logo">
+            <img src="image/Soniq_Purple_Waveform_Logo-removebg-preview.png" alt="SONIQ Logo">
+        </div>
+        <ul>
+            <li id="home"><a href="#home" class="active">Home</a></li>
+            <li id="discover"><a href="#discover">Discover</a></li>
+            <li id="following"><a href="#following">Following</a></li>
+            <li id="library"><a href="#library">Library</a></li>
+
+            <li>
+                <button type="button" id="login">Log In</button>
+            </li>
+
+            <li>
+                <button type="button" id="register">Registration</button>
+            </li>
+        </ul>
+
+        <!-- Logged in account -->
+        <div class="account_section" hidden>
+            <h3 id="currentUsername"></h3>
+            <p>Logged in</p>
+            <button type="button" id="logout">Log Out</button>
+        </div>
+    </nav>
+
+    <!-- Registration section -->
+    <div class="main_registration">
+        <div class="signup-card">
+
+            <h1>Create your account</h1>
+            <sub>Join SONIQ and discover your sound.</sub>
+
+            <!-- Registration inputs -->
+            <label for="UsernameInput">Username:</label>
+            <input type="text" placeholder="Enter your username" id="UsernameInput" name="username"
+                autocomplete="username">
+
+            <span class="error" id="UsernameError"></span>
+
+            <label for="PasswordInput">Password:</label>
+            <input type="password" placeholder="Enter your password" id="PasswordInput" name="password"
+                autocomplete="new-password">
+
+            <span class="error" id="PasswordError"></span>
+
+            <label for="EmailInput">Email:</label>
+            <input type="email" placeholder="Enter your email" id="EmailInput" name="email" autocomplete="email">
+
+            <span class="error" id="EmailError"></span>
+
+            <!-- Terms and conditions -->
+            <div class="terms">
+                <input type="checkbox" id="terms" required>
+
+                <label for="terms">
+                    I agree to the
+                    <a href="/terms">Terms of Service</a>
+                    and
+                    <a href="/privacy">Privacy Policy</a>
+                </label>
+            </div>
+
+            <span class="error" id="TermsError"></span>
+
+            <button type="button" id="createAccount">Register</button>
+
+            <p id="Result"></p>
+            <p id="ResultError"></p>
+
+            <!-- Switch to login -->
+            <p class="account_c">
+                Already have an account?
+                <a href="#login" id="switchToLogin">Log In</a>
+            </p>
+
+        </div>
+    </div>
+
+    <!-- Login section -->
+    <div class="main_login">
+
+        <!-- SONIQ logo -->
+        <div class="logo">
+            <img src="image/SONIQ Soundwave Logo Regenerated.png" alt="SONIQ Logo">
+        </div>
+
+        <div class="login-card">
+
+            <h1>Welcome Back</h1>
+            <sub>Sign in to your account.</sub>
+            <br>
+
+            <!-- Login inputs -->
+            <label for="LoginUsernameInput">Username:</label>
+            <input type="text" placeholder="Enter your username" id="LoginUsernameInput" name="username"
+                autocomplete="username">
+
+            <span class="error" id="LoginUsernameError"></span>
+
+            <label for="LoginPassWordInput">Password:</label>
+            <input type="password" placeholder="Enter your password" id="LoginPassWordInput" name="password"
+                autocomplete="current-password">
+
+            <span class="error" id="LoginPasswordError"></span>
+
+            <button type="button" id="submitLogin">LOGIN</button>
+
+            <!-- Switch to registration -->
+            <p class="account_c">
+                Don't have an account?
+                <a href="#register" id="switchToRegister">Sign up</a>
+            </p>
+
+            <!-- Login messages -->
+            <p id="loginPara"></p>
+            <p id="loginFailure" class="error"></p>
+
+        </div>
+    </div>
+
+    <!-- Main Home -->
+    <div class="main_home">
+        <div class="feed_section">
+            <div class="feed_header">
+                <h1>Your feed</h1>
+                <p>Stay connected with the artists you follow.</p>
+            </div>
+
+            <div class="post_composer">
+                <textarea name="content" id="postInput" placeholder="What's on your mind?" rows="3"></textarea>
+                <input type="file" id="DocInput" accept=".jpg,.jpeg,.png">
+                <button id="submitPost" type="button">Post</button>
+                <p id="ServerResponse"></p>
+            </div>
+
+            <span class="error" id="TextError"></span>
+
+            <div class="post_container">
+                <div class="post_card">
+                    <div class="post_header">
+                        <img src="image/background0.png" alt="GK">
+                        <div class="post_user_info">
+                            <h3>Username</h3>
+                            <span>2 minutes ago</span>
+                        </div>
+                    </div>
+
+                    <div class="post_content">
+                        <p>Heyoo here is my first music announcement</p>
+                        <div id="uploadImage"></div>
+                    </div>
+
+                    <div class="post_actions">
+                        <button class="like_btn" type="button">Like</button>
+                        <button class="comment_btn" type="button">Comment</button>
+                        <button class="repost_btn" type="button">Repost</button>
+                        <button class="share_btn" type="button">Share</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="right_sidebar">
+
+            <div class="suggest_artists">
+                <h2>Suggested artists</h2>
+
+                <div id="artist_card"></div>
+                <div id="suggestedArtists"></div>
+                <h5>Powered by MusicBrainz.</h5>
+            </div>
+            <div class="soniq_ai">
+                <h2>Ask SONIQ AI</h2>
+                <textarea id="aiQuestion" placeholder="Ask me anything about music"></textarea>
+                <button id="askAiBtn">Ask AI</button>
+                <p id="aiAnswer"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Discover -->
+    <div class="main_discover">
+        <div class="disc_header">
+            <h1>Discover</h1>
+            <p>Find new sounds and connect with artists.</p>
+        </div>
+
+        <div class="search_section">
+            <input type="search" name="query" id="searchInput" aria-label="Search SONIQ" placeholder="search SONIQ...">
+            <button type="button" id="searchBtn">Search</button>
+        </div>
+
+        <span class="error" id="SearchError"></span>
+
+        <div class="search_filters">
+            <button type="button" id="filterArtists" class="filter_btn active">Artists</button>
+            <button type="button" id="filterPosts" class="filter_btn">Posts</button>
+        </div>
+
+        <div class="search_results">
+            <div class="artist_card">
+                <img src="image/images (7).jpeg" alt="Tiakola profile picture">
+
+                <div class="artist_info">
+                    <h3>Tiakola</h3>
+                    <span>independent artist</span>
+                </div>
+
+                <button class="follow_btn">Follow</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Following -->
+    <section class="main_following">
+
+        <!-- Following page header -->
+        <div class="following_header">
+            <h1>Following</h1>
+            <p>Manage the artists you follow.</p>
+        </div>
+
+        <!-- Display the number of followed artists -->
+        <p id="followingCount"></p>
+
+        <!-- Following error messages -->
+        <p id="FollowingError" class="error"></p>
+
+        <!-- Artist cards will be generated by JavaScript -->
+        <div class="following_results"></div>
+
+    </section>
+
+    <!-- Main library -->
+    <section class="main_library">
+
+        <h1>Music Library</h1>
+        <p>Discover music from your favourite artists.</p>
+
+        <div class="music_search">
+            <input type="text" id="musicSearch" placeholder="Search for an artist...">
+
+            <button id="musicSearchBtn">Search</button>
+        </div>
+        <div class="music_upload">
+            <h2>Publish your music</h2>
+            <input type="text" id="trackTitle" placeholder="Enter track title">
+            <input type="file" accept=".mp3" id="audioInput">
+            <button id="publishTrackBtn">Publish Track</button>
+            <p id="UploadMusicStatus"></p>
+        </div>
+        <h2>Community Tracks</h2>
+        <div id="publishedTracks"></div>
+
+        <p id="MusicError"></p>
+
+        <div id="trackResults"></div>
+
+        <p class="music_credit">
+            Music previews provided by iTunes.
+        </p>
+
+    </section>
+
+
+    <!-- Profile page -->
+    <section class="main_profile">
+
+        <div class="profile_header">
+
+            <div class="profile_identity">
+                <div class="profile_avatar">
+                    <span id="profileInitial">S</span>
+                </div>
+
+                <div class="profile_info">
+                    <h1 id="profileUsername">Username</h1>
+                    <p>Artist · SONIQ</p>
+                    <p class="profile_tagline">Your sound. Your universe.</p>
+                </div>
+            </div>
+
+            <div class="profile_stats">
+                <div class="profile_stat">
+                    <h2 id="profilePostCount">0</h2>
+                    <p>Posts</p>
+                </div>
+
+                <div class="profile_stat">
+                    <h2 id="profileFollowers">0</h2>
+                    <p>Followers</p>
+                </div>
+
+                <div class="profile_stat">
+                    <h2 id="profileFollowing">0</h2>
+                    <p>Following</p>
+                </div>
+            </div>
+
+        </div>
+
+        <p id="ProfileError" class="error"></p>
+
+        <h2>My Posts</h2>
+
+        <div class="profile_posts"></div>
+
+    </section>
+
+
+    <!-- JavaScript files -->
+    <script src="javascript/registration.js"></script>
+    <script src="javascript/login.js"></script>
+    <script src="javascript/navigation.js"></script>
+    <script src="javascript/discover.js"></script>
+    <script src="javascript/main.js"></script>
+    <script src="javascript/following.js"></script>
+    <script src="javascript/library.js"></script>
+    <script src="javascript/profile.js"></script>
+
+</body>
+
+</html>

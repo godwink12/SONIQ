@@ -1,0 +1,808 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Space+Grotesk:wght@300..700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0B0B10;
+    display: flex;
+    min-height: 100vh;
+    color: #F5F3FA;
+    font-family: "Inter", sans-serif;
+}
+
+.logo {
+    width: 300px;
+}
+
+.logo img {
+    width: 100%;
+    height: auto;
+}
+
+
+
+.login-card {
+    padding: 40px;
+    border: 1px solid #30283B;
+    border-radius: 30px;
+    background-color: #171720;
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+    color: white;
+    display: grid;
+    gap: 10px;
+    font-family: "Inter", sans-serif;
+}
+
+.login-card h1 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.login-card sub {
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+
+
+.main_login {
+    display: none;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+}
+
+.main_registration {
+    display: none;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+}
+
+.signup-card {
+    padding: 40px;
+    border: 1px solid #30283B;
+    border-radius: 30px;
+    background-color: #171720;
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+    color: white;
+    display: grid;
+    gap: 10px;
+    font-family: "Inter", sans-serif;
+}
+
+.signup-card h1 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.signup-card sub {
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+input {
+    background-color: transparent;
+    border: 2px solid #30283B;
+    border-radius: 30px;
+    color: white;
+    padding: 12px;
+}
+
+#login {
+    width: 130px;
+}
+
+#register {
+    width: 130px;
+}
+
+button {
+    background-color: #A970FF;
+    border: 1px solid #30283B;
+    border-radius: 30px;
+    padding: 10px;
+    color: #0B0B10;
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: transparent;
+    transition: .5s;
+    color: #A970FF;
+}
+
+.terms {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.terms input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    accent-color: #A970FF;
+    cursor: pointer;
+}
+
+.terms label {
+    color: #D6D0E0;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.terms a {
+    color: #A970FF;
+    text-decoration: none;
+}
+
+.terms a:hover {
+    text-decoration: underline;
+}
+
+/* --- Navbar --- */
+
+.navbar {
+    margin: 20px;
+    padding: 10px;
+    border: 1px solid #30283B;
+    border-radius: 20px;
+    width: 15%;
+    background-color: #171720;
+    font-family: "Inter", sans-serif;
+    height: fit-content;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.navbar ul {
+    color: white;
+    list-style-type: none;
+    gap: 8px;
+    display: flex;
+    flex-direction: column;
+}
+
+.navbar ul li {
+    padding: 0;
+}
+
+
+.navbar ul li a {
+    text-decoration: none;
+    color: #D6D0E0;
+    background-color: transparent;
+    padding: 10px;
+    display: block;
+    border-radius: 8px;
+}
+
+.navbar ul li a:hover {
+    transition: .5s;
+    background-color: #A970FF;
+    color: #0B0B10;
+    font-weight: 600;
+}
+
+.navbar ul li a.active {
+    background-color: #302344;
+    color: #A970FF;
+}
+
+
+.error {
+    color: red;
+}
+
+#Result {
+    color: rgb(2, 255, 15)
+}
+
+#ResultError {
+    color: red;
+}
+
+.account_c {
+    text-align: center;
+}
+
+#loginPara {
+    color: rgb(2, 255, 15)
+}
+
+
+/*---main home---*/
+
+.main_home {
+    display: none;
+    flex: 1;
+    gap: 24px;
+    padding: 20px;
+    align-items: flex-start;
+}
+
+.feed_section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex: 2;
+    min-width: 0;
+}
+
+.feed_header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.feed_header h1 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.feed_header p {
+    color: #9994A8;
+    font-size: 14px;
+}
+
+.right_sidebar {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+
+.post_composer {
+    background-color: #171720;
+    border: 1px solid #30283B;
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.post_composer textarea {
+    width: 100%;
+    background-color: #242431;
+    border: 1px solid #30283B;
+    border-radius: 12px;
+    padding: 15px;
+    color: #F5F3FA;
+    font-family: "Inter", sans-serif;
+    resize: vertical;
+    min-height: 100px;
+}
+
+#submitPost {
+    align-self: flex-end;
+    width: 90px;
+}
+
+
+
+.post_container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.post_card {
+    background-color: #171720;
+    border: 1px solid #30283B;
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.post_header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.post_header img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.post_header h3 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.post_header span {
+    font-size: 12px;
+    color: #9994A8;
+}
+
+.post_content p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.post_user_info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.post_actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #30283B;
+    padding-top: 12px;
+}
+
+.post_actions button {
+    background-color: transparent;
+    border: none;
+    color: #9994A8;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px;
+}
+
+.post_actions button:hover {
+    color: #A970FF;
+}
+
+.soniq_ai,
+.suggest_artists {
+    background-color: #171720;
+    border: 1px solid #30283B;
+    border-radius: 20px;
+    padding: 20px;
+}
+
+
+
+.right_sidebar h2 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+
+/*--- suggest artist ---*/
+
+.artist_card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.artist_card img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.artist_card h3 {
+    font-size: 14px;
+    font-weight: 500;
+    flex: 1;
+}
+
+.follow_btn {
+    background-color: transparent;
+    border: 1px solid #A970FF;
+    color: #A970FF;
+    font-size: 12px;
+}
+
+
+
+.nav_logo {
+    width: 100%;
+    padding: 10px;
+}
+
+.nav_logo img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+
+/*--- discover section ---*/
+
+.main_discover {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+    padding: 20px;
+    gap: 24px;
+    min-width: 0;
+}
+
+
+.disc_header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.disc_header h1 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.disc_header p {
+    color: #9994A8;
+    font-size: 14px;
+}
+
+
+.search_section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.search_section input {
+    flex: 1;
+    min-width: 0;
+    background-color: #242431;
+    border: 1px solid #30283B;
+    border-radius: 12px;
+    padding: 15px;
+    font-size: 14px;
+    font-family: inter, sans-serif;
+}
+
+#searchBtn {
+    width: 100px;
+    padding: 15px;
+    flex-shrink: 0;
+}
+
+
+/*--- search filter ---*/
+
+.search_filters {
+    display: flex;
+    gap: 10px;
+}
+
+.filter_btn {
+    background-color: transparent;
+    color: #9994A8;
+    border: 1px solid #30283B;
+    padding: 10px 24px;
+    border-radius: 30px;
+}
+
+.filter_btn.active {
+    background-color: #A970FF;
+    color: #0B0B10;
+    border-color: #A970FF;
+}
+
+.search_results {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.search_results .artist_card {
+    background-color: #171720;
+    border: 1px solid #30283B;
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 0;
+}
+
+
+
+.artist_info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.artist_info span {
+    font-size: 12px;
+    color: #9994A8;
+}
+
+/* Following page */
+.main_following {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+    padding: 20px;
+    gap: 24px;
+    min-width: 0;
+}
+
+/* Following page description */
+.following_header p {
+    color: #9994A8;
+}
+
+/* Number of followed artists */
+#followingCount {
+    color: #A970FF;
+    font-weight: 600;
+}
+
+/* Following artist results */
+.following_results {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+
+/* Profile page */
+.main_profile {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+    padding: 20px;
+    gap: 24px;
+    min-width: 0;
+}
+
+.profile_header {
+    background-color: #171720;
+    border: 1px solid #30283B;
+    border-radius: 20px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.profile_identity {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.profile_avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: #302344;
+    color: #A970FF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.profile_info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.profile_info p {
+    color: #9994A8;
+}
+
+.profile_info .profile_tagline {
+    color: #A970FF;
+}
+
+/* Profile statistics */
+.profile_stats {
+    display: flex;
+    justify-content: space-around;
+    border-top: 1px solid #30283B;
+    padding-top: 25px;
+    gap: 15px;
+}
+
+.profile_stat {
+    text-align: center;
+}
+
+.profile_stat h2 {
+    color: #A970FF;
+}
+
+.profile_stat p {
+    color: #9994A8;
+    margin-top: 5px;
+}
+
+/* User posts */
+.profile_posts {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#currentUsername {
+    cursor: pointer;
+}
+
+#currentUsername:hover {
+    color: #A970FF;
+}
+
+#DocInput {
+    background-color: #A970FF;
+    border: 1px solid #30283B;
+    border-radius: 30px;
+    padding: 10px;
+    color: #0B0B10;
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+#DocInput:hover {
+    background-color: transparent;
+    transition: .5s;
+    color: #A970FF;
+
+}
+
+#aiQuestion{
+    background-color: #242431;
+    border: 1px solid #30283B;
+    border-radius: 5px;
+}
+
+#aiAnswer {
+    white-space: pre-wrap;
+    line-height: 1.6;
+    font-size: 14px; 
+    margin-top: 5px;
+}
+
+/*---- Main library ---*/
+
+.main_library{
+    flex-direction: column;
+    flex: 1;
+    padding: 30px;
+    gap: 20px;
+}
+
+.music_search{
+    display: flex;
+    gap: 12px;
+}
+
+#trackResults{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.track_card{
+    background: #171720;
+    border-radius: 20px;
+    padding: 20px;
+}
+
+.track_card img{
+    width: 100px; 
+    border-radius: 10px
+}
+
+.track_card audio{
+    width: 100%;
+    margin-top: 15px
+    
+}
+
+.track_card a{
+    color: #A970FF
+}
+
+.artist_card{
+    cursor: pointer
+}
+
+
+.music_upload {
+    background-color: #171720;
+    padding: 20px;
+    border: 1px solid #30283B;
+    border-radius: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+}
+
+.music_upload h2 {
+    width: 100%;
+    margin-bottom: 5px;
+}
+
+
+#audioInput {
+    max-width: 100%;
+    color: #9994A8;
+}
+
+#audioInput::file-selector-button {
+    background-color: #30283B;
+    color: #F5F3FA;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+/*-- Upload feedback --- */
+#UploadMusicStatus {
+    width: 100%;
+    color: #A970FF;
+    font-size: 14px;
+}
+
+
+/*--- publish ---*/
+#publishedTracks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+
+#publishedTracks .track_card {
+    border: 1px solid #30283B;
+    padding: 20px;
+}
+
+#publishedTracks .track_card:hover {
+    border-color: #A970FF;
+}
+
+#publishedTracks .track_card p {
+    color: #9994A8;
+    margin-top: 5px;
+}
+
+/* Dark audio player */
+.track_card audio {
+    width: 100%;
+    margin-top: 15px;
+    color-scheme: dark;
+}
