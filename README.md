@@ -1,124 +1,54 @@
+# SONIQ
 
-# 🎧 SONIQ
+SONIQ is a music social networking website where users can share posts, follow artists, discover music and upload their own songs.
 
-### Your Sound. Your Universe.
+## How to run the website
 
-SONIQ is a modern, community-driven music streaming and social platform designed to connect independent artists and music lovers.
+1. Extract the ZIP file and open the project folder in VS Code.
+2. Make sure Node.js and MongoDB are installed.
+3. Open the terminal and type:
 
-The platform aims to provide a space where artists can publish their music, listeners can discover new sounds, and communities can grow through shared musical experiences.
+   `npm install`
 
-> **Discover. Create. Connect.**
+4. Make sure MongoDB is running.
 
----
+## Database setup
 
-## 🚀 About the Project
+I have included a backup of my MongoDB database in the database_dump folder.
 
-SONIQ combines the best aspects of music streaming, music publishing, and social networking into one platform.
+To restore the database, make sure MongoDB Database Tools is installed and run this command from the project folder:
 
-Our goal is to make music discovery more accessible while giving independent artists a place to share their creativity and connect with listeners.
+`mongorestore --uri="mongodb://localhost:27017" ./database_dump`
 
----
+This will restore the soniq database with the existing users, posts, follows and tracks.
 
-## ✨ Planned Features
+Keep the uploads and audio folders inside the public folder because they contain the uploaded images and music.
 
-### 🎵 Music Streaming
-- Stream music uploaded by artists
-- Interactive music player
-- Playback controls and listening queue
-- Music discovery and recommendations
 
-### 🎤 Music Publishing
-- Upload and publish original music
-- Add cover artwork and track information
-- Manage uploaded tracks
-- Artist dashboard and analytics
+## Starting the server
 
-### 👥 Social Features
-- Follow artists and other users
-- Like and comment on tracks
-- Share and repost music
-- Personalized user profiles
-- Activity feeds and notifications
+Run the following command in the terminal:
 
-### 🔍 Search & Discovery
-- Search for songs, artists, and playlists
-- Explore music by genre
-- Discover trending tracks
-- Find emerging independent artists
+`node server.mjs`
 
-### 🎶 Personal Library
-- Save favorite tracks
-- Create and manage playlists
-- View listening history
-- Organize music collections
+Then open your browser and go to:
 
----
+http://localhost:8080
 
-## 🎨 Design & User Experience
+Do not use Live Server.
 
-SONIQ features a modern, dark-themed interface inspired by underground music culture.
+## How to use the website
 
-**Design Identity:**
-- Primary Background: `#0B0B10`
-- Card Background: `#171720`
-- Primary Accent: `#A970FF`
-- Typography: Space Grotesk & Inter
-- Style: Minimal, futuristic, and responsive
+- Register an account and log in.
+- Use Home to create posts and upload images.
+- Use Discover to search for artists and posts.
+- Follow other artists to see their posts on Home.
+- Use Following to view or unfollow artists.
+- Use Profile to view your posts and account information.
+- Use Music Library to search for music, play previews and upload MP3 files.
+- Use SONIQ AI on the Home page to ask music-related questions.
+- Click Logout when finished.
 
-The interface focuses on simplicity, accessibility, and an immersive listening experience.
+An internet connection is needed for the external APIs.
 
----
-
-## 🔐 Authentication
-
-The authentication system is designed to support:
-
-- User registration
-- Secure login and logout
-- Unique usernames
-- Password recovery
-- Email verification
-- Profile management
-
----
-
-## 🛠️ Tech Stack
-
-The technology stack will be documented as development progresses.
-
----
-
-## 📌 Project Status
-
-🚧 **Currently Under Development**
-
-SONIQ is in its early development stage.
-
-Current focus:
-- [x] Project concept and branding
-- [x] Initial authentication UI design
-- [ ] Complete authentication functionality
-- [ ] User profiles
-- [ ] Music uploading
-- [ ] Music streaming player
-- [ ] Likes, comments, and follows
-- [ ] Search and discovery
-- [ ] Playlists and personal library
-
----
-
-## 🎯 Project Vision
-
-SONIQ aims to create a platform where every sound has a place and every artist has an opportunity to be discovered.
-
-Whether you're an independent artist sharing your first track or a listener searching for something new, SONIQ is designed to bring people together through music.
-
----
-
-## 📄 License
-
-License information will be added as the project develops.
-
----
-
-### 💜 SONIQ — Your Sound. Your Universe.
+To stop the server, press Ctrl+C in the terminal.
